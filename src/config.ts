@@ -9,9 +9,32 @@ export const AppConfig = Effect.all({
   concurrency: Config.withDefault(Config.integer("AUDIT_CONCURRENCY"), 3),
   repoExtensions: Config.withDefault(
     Config.string("AUDIT_EXTENSIONS"),
-    ".c,.cpp,.h,.rs,.go,.ts,.java"
+    ".c,.cpp,.h,.rs,.go,.ts,.tsx,.js,.jsx,.java,.py,.rb,.php,.swift,.kt,.cs,.scala"
+  ),
+  minSeverity: Config.withDefault(
+    Config.string("AUDIT_MIN_SEVERITY"),
+    "low"
+  ),
+  enableRemediation: Config.withDefault(
+    Config.boolean("AUDIT_ENABLE_REMEDIATION"),
+    false
+  ),
+  outputFormat: Config.withDefault(
+    Config.string("AUDIT_OUTPUT_FORMAT"),
+    "markdown"
   )
 })
+
+export type OutputFormat = "markdown" | "json" | "sarif" | "all"
+
+export type SeverityLevel = "critical" | "high" | "medium" | "low"
+
+export const SEVERITY_ORDER: Record<SeverityLevel, number> = {
+  critical: 4,
+  high: 3,
+  medium: 2,
+  low: 1
+}
 
 export const DEFAULT_MODELS = {
   anthropic: "claude-sonnet-4-20250514",
